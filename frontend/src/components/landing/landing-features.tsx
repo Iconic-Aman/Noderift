@@ -2,22 +2,19 @@ import { Zap, Cpu, Plug } from "lucide-react";
 
 const features = [
   {
-    title: "Just Describe It",
-    description: "Type what you want in plain English. Noderift's AI planner builds the full workflow — nodes, connections, configs — instantly.",
+    title: "Describe the workflow",
+    description: "Write what you want to automate. Review the generated nodes and connections in the editor.",
     icon: Zap,
-    color: "#f97316",
   },
   {
-    title: "AI Runs It For You",
-    description: "After building, the AI tests each node with real data, writes the code, and verifies everything works before you deploy.",
+    title: "Edit before running",
+    description: "Adjust nodes and settings in the visual editor, then run the workflow and follow its execution.",
     icon: Cpu,
-    color: "#a855f7",
   },
   {
-    title: "Connect Anything",
-    description: "Gmail, HTTP APIs, databases, WhatsApp, Python code, Playwright, schedules, webhooks — all wired by the AI automatically.",
+    title: "Connect your tools",
+    description: "Build with triggers, API requests, integrations, code, and schedules in one workflow.",
     icon: Plug,
-    color: "#3b82f6",
   },
 ];
 
@@ -26,30 +23,19 @@ export function LandingFeatures() {
     <section className="relative py-16 md:py-24 px-6 md:px-8 bg-slate-950">
       <div className="max-w-5xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {features.map((feature, idx) => {
+          {features.map((feature) => {
             const Icon = feature.icon;
             return (
               <div
-                key={idx}
-                className="group relative rounded-xl p-8 bg-slate-900/30 border border-slate-900 hover:border-slate-800 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                key={feature.title}
+                className="rounded-lg border border-line bg-surface p-6 transition-colors duration-150 hover:border-slate-600 sm:p-7"
               >
-                {/* Glow Background */}
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(circle 80px at 50% 30px, ${feature.color}15, transparent)`,
-                  }}
-                />
-
-                <div className="relative z-10 flex flex-col items-center text-center">
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-xl mb-6 transition-transform duration-300 group-hover:scale-105"
-                    style={{ backgroundColor: `${feature.color}15`, boxShadow: `0 0 15px ${feature.color}10` }}
-                  >
-                    <Icon className="h-6 w-6" style={{ color: feature.color }} />
+                <div className="flex flex-col items-start text-left">
+                  <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-md bg-blue-500/10 text-blue-400">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-3">{feature.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{feature.description}</p>
+                  <h3 className="mb-2 text-base font-semibold text-white">{feature.title}</h3>
+                  <p className="text-sm leading-6 text-slate-400">{feature.description}</p>
                 </div>
               </div>
             );

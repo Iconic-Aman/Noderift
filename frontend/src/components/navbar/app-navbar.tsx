@@ -35,22 +35,22 @@ export function AppNavbar({ title, subtitle, showBack, backTo, children }: AppNa
   return (
     <>
       {/* Left - Logo & Title (exact same position as Home) */}
-      <div className={`fixed top-7 left-8 z-50 flex items-center gap-3 transition-all duration-300 ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
+      <div className={`fixed left-4 top-4 z-50 flex items-center gap-3 transition-all duration-200 sm:left-8 sm:top-7 ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
         {showBack && (
           <button
             onClick={handleBack}
+            aria-label="Go back"
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-400 hover:bg-slate-800 hover:text-white transition-all cursor-pointer mr-1"
-            title="Go Back"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
         )}
 
-        <Link to="/" className="flex items-center gap-2.5 text-white hover:scale-[1.02] transition-transform">
+        <Link to="/" className="flex items-center gap-2.5 text-white transition-colors hover:text-slate-200">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl overflow-hidden shadow-lg shadow-blue-500/20">
             <img src="/noderift-icon.jpg" alt="Noderift" className="h-full w-full object-cover" />
           </div>
-          <span className="font-extrabold text-sm tracking-wider uppercase bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+          <span className="text-sm font-bold tracking-wide">
             Noderift
           </span>
         </Link>
@@ -68,7 +68,7 @@ export function AppNavbar({ title, subtitle, showBack, backTo, children }: AppNa
 
       {/* Right - Desktop (hidden on Credentials page) */}
       {!isCredentials && (
-        <div className={`fixed top-7 right-8 z-50 hidden md:flex items-center gap-6 pt-1.5 transition-all duration-300 ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
+        <div className={`fixed right-8 top-7 z-50 hidden items-center gap-6 pt-1.5 transition-all duration-200 md:flex ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
           {children}
 
           <Link
@@ -115,7 +115,10 @@ export function AppNavbar({ title, subtitle, showBack, backTo, children }: AppNa
       {!isCredentials && (
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`fixed top-7 right-8 z-50 md:hidden flex h-9 w-9 items-center justify-center bg-slate-900/30 border border-slate-800 hover:border-slate-700 rounded-lg backdrop-blur-sm text-slate-400 hover:text-white cursor-pointer transition-all duration-300 ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="app-mobile-navigation"
+          className={`fixed right-4 top-4 z-50 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/30 text-slate-400 backdrop-blur-sm transition-all duration-200 hover:border-slate-700 hover:text-white md:hidden cursor-pointer sm:right-8 sm:top-7 ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}
         >
           {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -123,7 +126,7 @@ export function AppNavbar({ title, subtitle, showBack, backTo, children }: AppNa
 
       {/* Mobile Menu Drawer */}
       {!isCredentials && mobileMenuOpen && (
-        <div className="fixed top-20 right-8 left-8 z-40 md:hidden bg-slate-950/95 border border-slate-900 rounded-2xl p-5 backdrop-blur-md flex flex-col gap-3 shadow-2xl">
+        <div id="app-mobile-navigation" className="fixed left-4 right-4 top-16 z-40 flex flex-col gap-3 rounded-lg border border-slate-800 bg-slate-950/95 p-5 shadow-lg backdrop-blur-md md:hidden sm:left-8 sm:right-8 sm:top-20">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}

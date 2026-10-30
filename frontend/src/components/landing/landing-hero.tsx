@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, Cloud, Terminal } from "lucide-react";
+import { Sparkles, ArrowRight, Terminal } from "lucide-react";
 
 export function LandingHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,21 +36,6 @@ export function LandingHero() {
         }
       }
 
-      // Draw premium blue/indigo radial glow
-      const gradient = ctx.createRadialGradient(
-        width / 2,
-        height * 0.4,
-        0,
-        width / 2,
-        height * 0.4,
-        width * 0.55
-      );
-      gradient.addColorStop(0, "rgba(59, 130, 246, 0.12)");
-      gradient.addColorStop(0.5, "rgba(99, 102, 241, 0.04)");
-      gradient.addColorStop(1, "rgba(15, 23, 42, 0)");
-
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, width, height);
     };
 
     resizeCanvas();
@@ -75,39 +60,36 @@ export function LandingHero() {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-6">
           <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-          <span>Open Source & Noderift Cloud</span>
+          <span>Open source and cloud</span>
         </div>
 
         {/* Headline */}
         <h1 className="text-balance text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-[1.15] text-white">
-          <span className="inline-block">
-            Stop building automations.
-          </span>
+          <span className="inline-block">Build workflows</span>
           <br />
-          <span className="inline-block bg-gradient-to-r from-blue-500 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-            Start describing them.
+          <span className="inline-block bg-gradient-to-r from-blue-500 to-indigo-400 bg-clip-text text-transparent">
+            from a prompt.
           </span>
         </h1>
 
         {/* Subheadline */}
         <p className="text-base sm:text-lg md:text-xl text-slate-400 mb-10 max-w-xl mx-auto leading-relaxed">
-          Just describe what you want to automate. Noderift&apos;s AI builds the workflow,
-          connects the nodes, and runs it —{" "}
-          <span className="text-slate-200 font-medium">you just hit deploy.</span>
+          Describe what you want to automate, review the generated workflow, then run it
+          with execution updates in the editor.
         </p>
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <button
             onClick={handleCTA}
-            className="w-full sm:w-auto group relative px-8 py-4 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-500 hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] whitespace-nowrap cursor-pointer flex items-center justify-center gap-2"
+            className="w-full sm:w-auto min-h-11 rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-500 active:bg-blue-700 focus-visible:outline-offset-2 whitespace-nowrap cursor-pointer flex items-center justify-center gap-2"
           >
-            <Cloud className="w-4 h-4" />
-            {hasToken ? "Go to Dashboard →" : "Try Noderift Cloud Free →"}
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            {hasToken ? "Open dashboard" : "Get started"}
           </button>
           <a
             href="#self-host-section"
-            className="w-full sm:w-auto text-center px-8 py-4 rounded-xl border border-slate-800 text-slate-300 font-semibold hover:bg-slate-900/60 hover:text-white transition-all duration-200 whitespace-nowrap flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-11 rounded-md px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:text-white focus-visible:outline-offset-2 whitespace-nowrap flex items-center justify-center gap-2 cursor-pointer"
           >
             <Terminal className="w-4 h-4 text-blue-400" />
             Self-Host with Docker ↓

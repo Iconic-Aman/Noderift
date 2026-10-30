@@ -6,27 +6,27 @@ import toast from "react-hot-toast";
 const DEPLOYMENT_OPTIONS = [
   {
     id: "localhost" as const,
-    tag: "Option 01 • Self-Hosted",
-    title: "Run on Localhost",
-    description: "Run Noderift locally on your computer using Docker. Keep complete ownership of your data and API keys.",
-    badge: { text: "100% Open Source", cls: "bg-slate-800/80 border-slate-700 text-slate-300" },
+    tag: "Self-hosted",
+    title: "Run locally",
+    description: "Run Noderift with Docker and keep workflow data and credentials in your environment.",
+    badge: { text: "Open source", cls: "bg-slate-800/80 border-slate-700 text-slate-300" },
     icon: HardDrive,
-    highlights: ["Full privacy — keys stay on your machine", "Unlimited local workflow executions", "One Docker command to get started"],
-    extraHighlight: "Zero telemetry & full control of execution environment",
+    highlights: ["Run with Docker", "Keep control of your runtime", "Inspect and modify the source"],
+    extraHighlight: "Manage the runtime and updates yourself",
     codeSnippet: "curl -O https://raw.githubusercontent.com/Iconic-Aman/Noderift/feature/open-source/docker-compose.yml && docker compose up -d",
-    ctaText: "Self-Host with Docker ↓",
+    ctaText: "Self-host with Docker",
     ctaIcon: Terminal,
   },
   {
     id: "cloud" as const,
-    tag: "Option 02 • Cloud Platform",
+    tag: "Hosted",
     title: "Noderift Cloud",
-    description: "Start instantly in your browser without installing anything. Managed AI infrastructure, live cloud webhooks, and automatic updates.",
-    badge: { text: "✦ Cloud Hosted", cls: "bg-indigo-500/20 border-indigo-500/30 text-indigo-300" },
+    description: "Open Noderift in your browser without setting up a local environment.",
+    badge: { text: "Cloud hosted", cls: "bg-indigo-500/20 border-indigo-500/30 text-indigo-300" },
     icon: Cloud,
-    highlights: ["Instant access — no setup required", "Managed webhooks & live execution logs", "Upgrade options available later"],
-    extraHighlight: "High-availability cloud runner with automated scaling",
-    ctaText: "Try Noderift Cloud Free",
+    highlights: ["No local installation", "Cloud webhooks and execution logs", "Free trial available"],
+    extraHighlight: "1,000 cloud node executions per month",
+    ctaText: "Start free trial",
     ctaIcon: ArrowRight,
     isCloudCta: true,
   },
@@ -43,22 +43,21 @@ export function LandingModes() {
   };
 
   return (
-    <section className="relative py-20 md:py-28 px-6 md:px-8 bg-slate-950 overflow-hidden">
+    <section className="relative overflow-hidden bg-slate-950 px-4 py-16 sm:px-6 md:px-8 md:py-20">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" />
 
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-14">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/60 px-4 py-1.5 text-xs font-semibold text-slate-400 tracking-widest uppercase mb-4">
-            Deployment Options
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-400">
+            Deployment options
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">Two Ways to Use Noderift</h2>
+          <h2 className="mb-3 text-3xl font-bold text-white sm:text-4xl">Choose where to run Noderift</h2>
           <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
-            Choose between self-hosting locally on your computer or starting instantly with Noderift Cloud.
+            Run it on your own machine or use the hosted app.
           </p>
         </div>
 
-        {/* Hover-activated Accordion Cards */}
-        <div className="flex flex-col md:flex-row gap-6 w-full items-stretch transition-all duration-400">
+        <div className="flex w-full flex-col items-stretch gap-4 transition-all duration-150 md:flex-row md:gap-5">
           {DEPLOYMENT_OPTIONS.map((opt) => {
             const isSelected = activeId === opt.id;
             const Icon = opt.icon;
@@ -68,20 +67,20 @@ export function LandingModes() {
               <div
                 key={opt.id}
                 onMouseEnter={() => setActiveId(opt.id)}
-                className={`group relative rounded-2xl border p-7 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-400 ease-in-out select-none ${
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-lg border p-5 transition-colors duration-150 ease-out sm:p-7 ${
                   isSelected
                     ? opt.id === "localhost"
-                      ? "md:flex-[1.45] border-blue-500/50 bg-slate-900/70 shadow-2xl shadow-blue-500/10 ring-1 ring-blue-500/20"
-                      : "md:flex-[1.45] border-indigo-500/50 bg-slate-900/70 shadow-2xl shadow-indigo-500/10 ring-1 ring-indigo-500/20"
-                    : "md:flex-[0.8] border-slate-800/80 bg-slate-900/30 opacity-75 hover:opacity-100 hover:border-slate-700"
+                      ? "md:flex-[1.15] border-blue-500/50 bg-slate-900/70"
+                      : "md:flex-[1.15] border-indigo-500/50 bg-slate-900/70"
+                    : "md:flex-[0.95] border-slate-800 bg-slate-900/30 hover:border-slate-700"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
+                  <div className="mb-5 flex items-center justify-between">
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-md border ${
                       opt.id === "localhost" ? "bg-blue-500/10 border-blue-500/20 text-blue-400" : "bg-indigo-500/10 border-indigo-500/20 text-indigo-400"
                     }`}>
-                      <Icon className="h-6 w-6" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${opt.badge.cls}`}>
                       {opt.badge.text}
@@ -89,28 +88,28 @@ export function LandingModes() {
                   </div>
 
                   <div className="mb-2">
-                    <p className={`text-[10px] font-extrabold uppercase tracking-widest mb-1 ${opt.id === "localhost" ? "text-blue-400" : "text-indigo-400"}`}>
+                    <p className={`mb-1 text-[10px] font-bold uppercase tracking-widest ${opt.id === "localhost" ? "text-blue-400" : "text-indigo-400"}`}>
                       {opt.tag}
                     </p>
                     <h3 className="text-xl font-bold text-white">{opt.title}</h3>
                   </div>
 
-                  <p className="text-sm text-slate-400 leading-relaxed mb-6">{opt.description}</p>
+                  <p className="mb-5 text-sm leading-6 text-slate-400">{opt.description}</p>
 
-                  <div className={`rounded-xl p-4 border mb-6 transition-all duration-300 ${
-                    opt.id === "localhost" ? "bg-slate-950/60 border-slate-800/80" : "bg-gradient-to-br from-indigo-950/40 to-slate-950 border-indigo-500/30"
+                  <div className={`mb-5 rounded-md border p-4 ${
+                    opt.id === "localhost" ? "bg-slate-950/60 border-slate-800" : "bg-indigo-950/20 border-indigo-500/30"
                   }`}>
                     {opt.id === "cloud" && (
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Limited Free Trial Included
+                        <span className="flex items-center gap-1.5 text-xs font-semibold text-indigo-300">
+                          <Sparkles className="w-3.5 h-3.5 text-indigo-400" />                           Free trial
                         </span>
-                        <span className="text-[10px] font-extrabold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
-                          FREE TRIAL
+                        <span className="rounded-sm border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
+                          $0 / month
                         </span>
                       </div>
                     )}
-                    {opt.id === "localhost" && <div className="text-xs font-semibold text-slate-300 mb-2">Key Highlights:</div>}
+                    {opt.id === "localhost" && <div className="mb-2 text-xs font-semibold text-slate-300">Included</div>}
                     <ul className="space-y-2">
                       {opt.highlights.map((item) => (
                         <li key={item} className="flex items-center gap-2 text-xs text-slate-300">
@@ -128,9 +127,9 @@ export function LandingModes() {
                   </div>
 
                   {isSelected && opt.codeSnippet && (
-                    <div className="mb-6 rounded-xl bg-slate-950 border border-slate-800 p-3 flex items-center justify-between gap-2">
+                    <div className="mb-5 flex items-center justify-between gap-2 rounded-md border border-slate-800 bg-slate-950 p-3">
                       <code className="text-[11px] font-mono text-blue-300 truncate">{opt.codeSnippet}</code>
-                      <button onClick={(e) => copyCode(e, opt.codeSnippet!)} className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition-colors flex-shrink-0" title="Copy command">
+                      <button onClick={(e) => copyCode(e, opt.codeSnippet!)} aria-label="Copy Docker command" className="shrink-0 rounded p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-offset-2 cursor-pointer" title="Copy command">
                         <Copy size={13} />
                       </button>
                     </div>
@@ -140,14 +139,14 @@ export function LandingModes() {
                 {opt.isCloudCta ? (
                   <button
                     onClick={() => setShowCloudModal(true)}
-                    className="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500 focus-visible:outline-offset-2 cursor-pointer"
                   >
                     {opt.ctaText} <CtaIcon size={16} />
                   </button>
                 ) : (
                   <a
                     href="#self-host-section"
-                    className="w-full py-3.5 px-6 rounded-xl border border-blue-500/30 hover:border-blue-500 bg-blue-500/10 hover:bg-blue-600 text-blue-300 hover:text-white font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-center"
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-blue-500/30 bg-blue-500/10 px-6 py-3.5 text-center text-sm font-semibold text-blue-300 transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-offset-2 cursor-pointer"
                   >
                     <CtaIcon size={16} /> {opt.ctaText}
                   </a>

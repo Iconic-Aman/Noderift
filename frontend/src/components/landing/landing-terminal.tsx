@@ -5,14 +5,8 @@ interface Step {
   num: number;
   title: string;
   desc: string;
-  command: {
-    linux: string;
-    windows: string;
-  };
-  output: {
-    linux: string;
-    windows: string;
-  };
+  command: { linux: string | null; windows: string | null };
+  next: string;
 }
 
 const COMPOSE_URL = "https://raw.githubusercontent.com/Iconic-Aman/Noderift/feature/open-source/docker-compose.yml";
@@ -20,55 +14,40 @@ const COMPOSE_URL = "https://raw.githubusercontent.com/Iconic-Aman/Noderift/feat
 const steps: Step[] = [
   {
     num: 1,
-    title: "Download Compose File",
-    desc: "Fetch the official docker-compose.yml from GitHub.",
+    title: "Download the Compose file",
+    desc: "Save the Docker Compose file from GitHub.",
     command: {
       linux: `curl -O ${COMPOSE_URL}`,
       windows: `curl.exe -O ${COMPOSE_URL}`,
     },
-    output: {
-      linux: "  % Total    % Received\n100   3428  100   3428\n[SUCCESS] docker-compose.yml downloaded!",
-      windows: "  % Total    % Received\n100   3428  100   3428\n[SUCCESS] docker-compose.yml downloaded!",
-    },
+    next: "The file is saved in your current folder.",
   },
   {
     num: 2,
-    title: "Start All Services",
-    desc: "Pulls images and starts Noderift, Postgres & Redis.",
+    title: "Start the services",
+    desc: "Start the services defined in the Compose file.",
     command: {
       linux: "docker compose up -d",
       windows: "docker compose up -d",
     },
-    output: {
-      linux: "✔ Container noderift-postgres-1  Started\n✔ Container noderift-redis-1     Started\n✔ Container noderift-noderift-1  Started\n[SUCCESS] Noderift running on port 3000!",
-      windows: "✔ Container noderift-postgres-1  Started\n✔ Container noderift-redis-1     Started\n✔ Container noderift-noderift-1  Started\n[SUCCESS] Noderift running on port 3000!",
-    },
+    next: "Docker Compose will start the services.",
   },
   {
     num: 3,
-    title: "Launch Web Canvas",
-    desc: "Open local application editor in browser.",
+    title: "Open Noderift",
+    desc: "Open the local app in your browser.",
     command: {
       linux: "open http://localhost:3000",
       windows: "start http://localhost:3000",
     },
-    output: {
-      linux: "[INFO] Access local visual workflow editor at:\n----> http://localhost:3000",
-      windows: "[INFO] Access local visual workflow editor at:\n----> http://localhost:3000",
-    },
+    next: "The local app opens at localhost:3000.",
   },
   {
     num: 4,
-    title: "Configure LLM in UI",
-    desc: "No .env editing needed. Pick provider & model in UI.",
-    command: {
-      linux: "# Configure OpenRouter or Groq key directly in the web UI",
-      windows: "# Configure OpenRouter or Groq key directly in the web UI",
-    },
-    output: {
-      linux: "[INFO] Prompt appears in editor when switching to AI Mode.\n[INFO] Enter OpenRouter/Groq key & select any model.\n[SUCCESS] Credentials encrypted and saved in Postgres.",
-      windows: "[INFO] Prompt appears in editor when switching to AI Mode.\n[INFO] Enter OpenRouter/Groq key & select any model.\n[SUCCESS] Credentials encrypted and saved in Postgres.",
-    },
+    title: "Set up AI",
+    desc: "Add your model provider key in the editor.",
+    command: { linux: null, windows: null },
+    next: "Switch to AI mode in the editor to add a provider key.",
   },
 ];
 
@@ -89,8 +68,8 @@ export function LandingTerminal() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-extrabold text-white mb-4 flex items-center justify-center gap-2">
-            <Shield className="text-blue-500 h-7 w-7 animate-[pulse_2s_infinite]" />
-            Self-Host Open Source Stack
+            <Shield aria-hidden="true" className="h-7 w-7 text-blue-500" />
+            Self-host with Docker
           </h2>
           <p className="text-slate-400 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
             Follow our 4-step terminal guide to fetch, run, and launch Noderift locally inside Docker.
@@ -104,7 +83,8 @@ export function LandingTerminal() {
               <button
                 key={step.num}
                 onClick={() => setActiveStep(idx)}
-                className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 group ${
+                aria-pressed={activeStep === idx}
+                className={`group flex w-full items-start gap-3.5 rounded-md border p-4 text-left transition-colors focus-visible:outline-offset-2 cursor-pointer ${
                   activeStep === idx
                     ? "bg-slate-900 border-slate-800 shadow-[0_4px_20px_rgba(59,130,246,0.05)]"
                     : "bg-transparent border-transparent hover:bg-slate-900/30 hover:border-slate-900"
@@ -138,9 +118,10 @@ export function LandingTerminal() {
                 <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
               </div>
-              <div className="flex items-center gap-1 bg-slate-950/70 p-0.5 rounded-lg border border-slate-800 text-[10px] font-mono">
+              <div className="flex items-center gap-1 rounded-md border border-slate-800 bg-slate-950/70 p-0.5 text-[10px] font-mono">
                 <button
                   onClick={() => setOs("linux")}
+                  aria-pressed={os === "linux"}
                   className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
                     os === "linux" ? "bg-blue-600 text-white font-bold" : "text-slate-400 hover:text-slate-200"
                   }`}
@@ -149,6 +130,7 @@ export function LandingTerminal() {
                 </button>
                 <button
                   onClick={() => setOs("windows")}
+                  aria-pressed={os === "windows"}
                   className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
                     os === "windows" ? "bg-blue-600 text-white font-bold" : "text-slate-400 hover:text-slate-200"
                   }`}
@@ -157,26 +139,38 @@ export function LandingTerminal() {
                 </button>
               </div>
               <button
-                onClick={() => handleCopy(steps[activeStep].command[os])}
-                className="text-slate-500 hover:text-white hover:bg-slate-800 p-1.5 rounded-lg border border-slate-800/80 transition-all cursor-pointer"
+                onClick={() => {
+                  const command = steps[activeStep].command[os];
+                  if (command) handleCopy(command);
+                }}
+                disabled={!steps[activeStep].command[os]}
+                aria-label={copied ? "Command copied" : "Copy command"}
+                className="rounded-md border border-slate-800/80 p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-40 cursor-pointer"
                 title="Copy command"
               >
-                {copied ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-emerald-500" aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
               </button>
             </div>
 
-            {/* Code / Shell Output Terminal */}
-            <div className="p-6 font-mono text-xs leading-relaxed min-h-[180px] bg-slate-950/80 flex flex-col justify-between">
-              <div className="text-slate-300">
-                <span className="text-blue-400 select-none">{os === "windows" ? "PS> " : "$ "}</span>
-                <span className="text-white font-semibold">{steps[activeStep].command[os]}</span>
-                <div className="text-slate-500 whitespace-pre-line mt-3 font-medium">{steps[activeStep].output[os]}</div>
+            <div aria-live="polite" className="flex min-h-[180px] flex-col justify-between bg-slate-950/80 p-5 font-mono text-xs leading-relaxed sm:p-6">
+              <div>
+                {steps[activeStep].command[os] ? (
+                  <div className="break-all text-slate-300">
+                    <span className="select-none text-blue-400">{os === "windows" ? "PS> " : "$ "}</span>
+                    <span className="font-semibold text-white">{steps[activeStep].command[os]}</span>
+                  </div>
+                ) : (
+                  <p className="font-sans text-sm text-slate-300">No terminal command needed for this step.</p>
+                )}
+                <p className="mt-5 border-t border-slate-900 pt-4 font-sans text-sm leading-6 text-slate-400">
+                  <span className="font-medium text-slate-200">Next:</span> {steps[activeStep].next}
+                </p>
               </div>
               <div className="text-slate-700 mt-6 flex items-center justify-between border-t border-slate-900 pt-3 select-none">
                 <span>Step {steps[activeStep].num} of 4</span>
-                <span className="flex items-center gap-0.5 text-blue-500/80 hover:text-blue-400 cursor-pointer text-[10px] font-bold" onClick={() => setActiveStep((prev) => (prev + 1) % 4)}>
-                  Next Step <ChevronRight size={10} />
-                </span>
+                <button type="button" className="flex min-h-8 items-center gap-0.5 rounded px-2 text-[10px] font-bold text-blue-400 transition-colors hover:bg-slate-900 hover:text-blue-300 focus-visible:outline-offset-1 cursor-pointer" onClick={() => setActiveStep((prev) => (prev + 1) % 4)}>
+                  Next step <ChevronRight aria-hidden="true" size={12} />
+                </button>
               </div>
             </div>
           </div>

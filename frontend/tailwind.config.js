@@ -7,6 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        canvas: "rgb(var(--nr-canvas) / <alpha-value>)",
+        surface: "rgb(var(--nr-surface) / <alpha-value>)",
+        elevated: "rgb(var(--nr-elevated) / <alpha-value>)",
+        line: "rgb(var(--nr-border) / <alpha-value>)",
+        "text-primary": "rgb(var(--nr-text) / <alpha-value>)",
+        "text-secondary": "rgb(var(--nr-text-secondary) / <alpha-value>)",
+        "text-muted": "rgb(var(--nr-text-muted) / <alpha-value>)",
+        brand: "rgb(var(--nr-brand) / <alpha-value>)",
+        "brand-strong": "rgb(var(--nr-brand-strong) / <alpha-value>)",
+        success: "rgb(var(--nr-success) / <alpha-value>)",
+        warning: "rgb(var(--nr-warning) / <alpha-value>)",
+        danger: "rgb(var(--nr-danger) / <alpha-value>)",
+        info: "rgb(var(--nr-info) / <alpha-value>)",
         background: "oklch(0.145 0 0)",
         foreground: "oklch(0.985 0 0)",
         card: "oklch(0.145 0 0)",
@@ -28,9 +41,16 @@ export default {
         ring: "oklch(0.439 0 0)",
       },
       borderRadius: {
-        lg: "0.625rem",
-        md: "calc(0.625rem - 2px)",
-        sm: "calc(0.625rem - 4px)",
+        lg: "var(--nr-radius-lg)",
+        md: "var(--nr-radius-md)",
+        sm: "var(--nr-radius-sm)",
+      },
+      fontFamily: {
+        sans: ["var(--nr-font-sans)"],
+        mono: ["var(--nr-font-mono)"],
+      },
+      fontSize: {
+        "2xs": ["0.6875rem", { lineHeight: "1rem" }],
       },
     },
   },

@@ -3,6 +3,39 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+  --nr-canvas: 255 255 255;
+  --nr-surface: 248 250 252;
+  --nr-elevated: 241 245 249;
+  --nr-border: 226 232 240;
+  --nr-text: 15 23 42;
+  --nr-text-secondary: 51 65 85;
+  --nr-text-muted: 100 116 139;
+  --nr-brand: 59 130 246;
+  --nr-brand-strong: 37 99 235;
+  --nr-success: 5 150 105;
+  --nr-warning: 217 119 6;
+  --nr-danger: 225 29 72;
+  --nr-info: 37 99 235;
+  --nr-space-1: 4px;
+  --nr-space-2: 8px;
+  --nr-space-3: 12px;
+  --nr-space-4: 16px;
+  --nr-space-6: 24px;
+  --nr-space-8: 32px;
+  --nr-space-12: 48px;
+  --nr-space-16: 64px;
+  --nr-radius-sm: 6px;
+  --nr-radius-md: 10px;
+  --nr-radius-lg: 14px;
+  --nr-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.18);
+  --nr-shadow-md: 0 8px 24px rgb(0 0 0 / 0.2);
+  --nr-shadow-lg: 0 16px 40px rgb(0 0 0 / 0.24);
+  --nr-motion-duration: 180ms;
+  --nr-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nr-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --nr-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -26,6 +59,18 @@
 }
 
 .dark {
+  color-scheme: dark;
+  --nr-canvas: 2 6 23;
+  --nr-surface: 15 23 42;
+  --nr-elevated: 30 41 59;
+  --nr-border: 51 65 85;
+  --nr-text: 248 250 252;
+  --nr-text-secondary: 203 213 225;
+  --nr-text-muted: 148 163 184;
+  --nr-success: 52 211 153;
+  --nr-warning: 251 191 36;
+  --nr-danger: 251 113 133;
+  --nr-info: 96 165 250;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.145 0 0);
@@ -51,8 +96,22 @@
   * {
     @apply border-border;
   }
+
+  html {
+    font-family: var(--nr-font-sans);
+  }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid rgb(var(--nr-brand));
+    outline-offset: 2px;
+  }
+
+  :where(button, input, select, textarea):disabled {
+    cursor: not-allowed;
   }
 }
 
@@ -66,19 +125,19 @@
 }
 
 .react-flow__edge-path {
-  stroke: #475569;
+  stroke: rgb(var(--nr-border));
   stroke-width: 2;
 }
 
 .react-flow__edge.selected .react-flow__edge-path,
 .react-flow__edge:focus .react-flow__edge-path,
 .react-flow__edge:hover .react-flow__edge-path {
-  stroke: #3b82f6;
+  stroke: rgb(var(--nr-brand));
 }
 
 .react-flow__handle {
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--nr-motion-duration) var(--nr-motion-ease);
 }
 
 .react-flow__node:hover .react-flow__handle,
@@ -91,7 +150,7 @@
 }
 
 .react-flow__minimap {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: var(--nr-shadow-md) !important;
 }
 
 /* Custom scrollbar */
@@ -101,14 +160,25 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #1e293b;
+  background: rgb(var(--nr-surface));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: rgb(var(--nr-border));
+  border-radius: var(--nr-radius-sm);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: rgb(var(--nr-text-muted));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

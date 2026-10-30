@@ -57,108 +57,126 @@ export function Dashboard() {
     }
   };
 
-  if (loading) return <div className="flex h-screen items-center justify-center bg-slate-950 text-slate-400">Loading...</div>;
+  if (loading) return (
+    <div className="flex h-screen items-center justify-center bg-canvas text-text-muted" role="status">
+      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+      Loading workflows...
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 flex flex-col">
+    <div className="min-h-screen bg-canvas text-text-secondary flex flex-col">
       <AppNavbar>
         <button
           onClick={createWorkflow}
-          className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/20 cursor-pointer"
+          className="flex min-h-9 items-center gap-1.5 rounded-md bg-brand-strong px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand focus-visible:outline-offset-2 cursor-pointer"
         >
-          <Plus className="h-4 w-4" /> New Workflow
+          <Plus className="h-4 w-4" /> Create workflow
         </button>
       </AppNavbar>
 
       {/* Confirmation Modal */}
       {confirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="w-[420px] rounded-xl border border-rose-500/30 bg-slate-900 p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" aria-labelledby="delete-workflow-title" className="w-full max-w-md rounded-lg border border-rose-500/30 bg-surface p-6 shadow-lg">
             <div className="mb-4 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-500/15">
                 <AlertTriangle className="h-5 w-5 text-rose-400" />
               </div>
               <div>
-                <p className="font-semibold text-white">Delete Workflow?</p>
+                <p id="delete-workflow-title" className="font-semibold text-white">Delete workflow?</p>
                 <p className="text-xs text-slate-400">{confirm.workflowName}</p>
               </div>
-              <button onClick={() => setConfirm(null)} className="ml-auto rounded p-1 text-slate-500 hover:text-white cursor-pointer">
+              <button onClick={() => setConfirm(null)} aria-label="Close delete confirmation" className="ml-auto rounded p-1 text-slate-500 hover:text-white focus-visible:outline-offset-2 cursor-pointer">
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mb-5 text-sm text-slate-300">
+            <p className="mb-5 text-sm leading-6 text-slate-300">
               Are you sure you want to delete this workflow? This action cannot be undone, and all nodes, settings, and logs will be permanently deleted.
             </p>
             <div className="flex gap-3 justify-end">
-              <button onClick={() => setConfirm(null)} className="rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 cursor-pointer">
-                Go Back
+              <button onClick={() => setConfirm(null)} className="rounded-md border border-line bg-elevated px-4 py-2 text-sm text-slate-300 transition-colors hover:bg-slate-700 focus-visible:outline-offset-2 cursor-pointer">
+                Cancel
               </button>
               <button
                 onClick={() => confirmDelete(confirm.workflowId)}
-                className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-500 cursor-pointer"
+                className="rounded-md bg-rose-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-rose-500 focus-visible:outline-offset-2 cursor-pointer"
               >
-                Delete
+                Delete workflow
               </button>
             </div>
           </div>
         </div>
       )}
 
-      <main className="flex-1 max-w-5xl mx-auto w-full px-6 md:px-8 pt-28 pb-12">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-12 pt-24 sm:px-6 md:px-8 md:pt-28">
         <div>
-          <div className="mb-6 flex items-center justify-between">
-            <h1 className="text-xl font-bold text-white tracking-tight">Your Workflows</h1>
-            <span className="text-xs px-2.5 py-1 rounded-full border border-slate-800 bg-slate-900 text-slate-400 font-medium">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h1 className="text-xl font-bold tracking-tight text-white">Your workflows</h1>
+            <span className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium text-slate-400">
               <span className={workflows.filter(w => w.is_active).length >= 5 ? "text-amber-400 font-semibold" : "text-emerald-400 font-semibold"}>
                 {workflows.filter(w => w.is_active).length}
-              </span> / 5 Deployed
+              </span> / 5 deployed
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
             {workflows.map((wf) => {
               const isDeleting = deletingId === wf.id;
               return (
-                <div
+                <article
                   key={wf.id}
-                  onClick={() => !isDeleting && navigate(`/editor/${wf.id}`)}
                   className={cn(
-                    "group cursor-pointer rounded-xl border border-slate-800 bg-slate-900/50 p-5 transition-all duration-300 ease-out",
+                    "group relative rounded-lg border border-line bg-surface transition-colors duration-150 ease-out hover:border-slate-600 hover:bg-slate-900",
                     isDeleting
                       ? "scale-90 opacity-0 -translate-y-3 bg-red-950/20 border-red-500/50 pointer-events-none shadow-lg shadow-red-950/30"
-                      : "hover:border-slate-700 hover:bg-slate-800/50 hover:-translate-y-0.5"
+                      : ""
                   )}
                 >
-                  <div className="mb-4 flex items-start justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-                      <Play className="h-5 w-5" />
-                    </div>
-                    <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/editor/${wf.id}`)}
+                    disabled={isDeleting}
+                    aria-label={`Open workflow ${wf.name}`}
+                    className="w-full rounded-lg p-5 pr-14 text-left focus-visible:outline-offset-2 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    <div className="mb-4 flex items-start justify-between">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-md bg-blue-500/10 text-blue-400">
+                        <Play className="h-5 w-5" />
+                      </div>
                       <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${wf.is_active ? 'bg-green-500/10 text-green-400' : 'bg-slate-800 text-slate-400'}`}>
                         {wf.is_active && <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse inline-block" />}
                         {wf.is_active ? 'Deployed' : 'Inactive'}
                       </span>
-                      <button
-                        onClick={(e) => handleDeleteClick(wf, e)}
-                        disabled={isDeleting}
-                        className="text-slate-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer disabled:opacity-100"
-                      >
-                        {isDeleting ? (
-                          <Loader2 className="h-4 w-4 animate-spin text-red-400" />
-                        ) : (
-                          <Trash2 className="h-4 w-4" />
-                        )}
-                      </button>
                     </div>
-                  </div>
-                  <h3 className="mb-1 text-base font-semibold text-white">{wf.name}</h3>
-                  <p className="text-xs text-slate-400">Nodes: {wf.node_count || 0}</p>
-                </div>
+                    <h3 className="mb-1 text-sm font-semibold text-white">{wf.name}</h3>
+                    <p className="text-xs text-slate-400">{wf.node_count || 0} nodes</p>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => handleDeleteClick(wf, e)}
+                    disabled={isDeleting}
+                    aria-label={`Delete workflow ${wf.name}`}
+                    className="absolute right-3 top-3 rounded p-2 text-slate-500 transition-colors hover:bg-rose-500/10 hover:text-red-400 focus-visible:outline-offset-2 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    {isDeleting ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-red-400" />
+                    ) : (
+                      <Trash2 className="h-4 w-4" />
+                    )}
+                  </button>
+                </article>
               );
             })}
             {workflows.length === 0 && (
-              <div className="col-span-full py-12 text-center border border-dashed border-slate-800 rounded-xl">
-                <p className="text-slate-400 mb-2">No workflows yet.</p>
-                <button onClick={createWorkflow} className="text-sm text-blue-400 hover:text-blue-300 cursor-pointer">Create your first one</button>
+              <div className="col-span-full rounded-lg border border-dashed border-line px-5 py-12 text-center">
+                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-surface text-brand">
+                  <Play className="h-5 w-5" />
+                </div>
+                <p className="mb-1 text-sm font-medium text-white">No workflows yet</p>
+                <p className="mb-4 text-sm text-slate-400">Create a workflow to get started.</p>
+                <button onClick={createWorkflow} className="inline-flex min-h-10 items-center gap-2 rounded-md bg-brand-strong px-4 text-sm font-medium text-white transition-colors hover:bg-brand focus-visible:outline-offset-2 cursor-pointer">
+                  <Plus className="h-4 w-4" /> Create workflow
+                </button>
               </div>
             )}
           </div>

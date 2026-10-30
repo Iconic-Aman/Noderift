@@ -1,8 +1,6 @@
-import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { ArrowLeft, Home, LayoutDashboard, KeyRound, LogOut, Menu, X } from "lucide-react";
-import { useUser } from "@/hooks/useUser";
-import { useScrollDirection } from "@/hooks/useScrollDirection";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, ExternalLink, Github, KeyRound, LayoutDashboard } from "lucide-react";
+import { UserMenu } from "@/components/user-menu";
 
 interface AppNavbarProps {
   title?: string;
@@ -12,12 +10,14 @@ interface AppNavbarProps {
   children?: React.ReactNode;
 }
 
+const navItems = [
+  { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
+  { label: "Credentials", icon: KeyRound, to: "/credentials" },
+];
+
 export function AppNavbar({ title, subtitle, showBack, backTo, children }: AppNavbarProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { logout } = useUser();
-  const isVisible = useScrollDirection();
 
   const handleBack = () => {
     if (backTo) {
@@ -29,139 +29,95 @@ export function AppNavbar({ title, subtitle, showBack, backTo, children }: AppNa
     }
   };
 
-  const isDashboard = location.pathname === "/dashboard";
-  const isCredentials = location.pathname === "/credentials";
+  const activeIndex = navItems.findIndex((item) => location.pathname === item.to);
 
   return (
-    <>
-      {/* Left - Logo & Title (exact same position as Home) */}
-      <div className={`fixed left-4 top-4 z-50 flex items-center gap-3 transition-all duration-200 sm:left-8 sm:top-7 ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
-        {showBack && (
-          <button
-            onClick={handleBack}
-            aria-label="Go back"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-400 hover:bg-slate-800 hover:text-white transition-all cursor-pointer mr-1"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-        )}
+    <header className="sticky top-0 z-50 -mb-[72px] h-[72px] border-b border-line bg-slate-950/85 backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          {showBack && (
+            <button
+              onClick={handleBack}
+              aria-label="Go back"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-800 bg-slate-900/70 text-slate-300 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-offset-2 cursor-pointer"
+            >
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            </button>
+          )}
 
-        <Link to="/" className="flex items-center gap-2.5 text-white transition-colors hover:text-slate-200">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl overflow-hidden shadow-lg shadow-blue-500/20">
-            <img src="/noderift-icon.jpg" alt="Noderift" className="h-full w-full object-cover" />
-          </div>
-          <span className="text-sm font-bold tracking-wide">
-            Noderift
-          </span>
-        </Link>
-
-        {title && (
-          <>
-            <div className="h-3.5 w-[1px] bg-slate-800" />
-            <div className="flex flex-col">
-              <span className="text-xs font-semibold text-slate-200">{title}</span>
-              {subtitle && <span className="text-[10px] text-slate-500">{subtitle}</span>}
-            </div>
-          </>
-        )}
-      </div>
-
-      {/* Right - Desktop (hidden on Credentials page) */}
-      {!isCredentials && (
-        <div className={`fixed right-8 top-7 z-50 hidden items-center gap-6 pt-1.5 transition-all duration-200 md:flex ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}>
-          {children}
-
-          <Link
-            to="/"
-            className="relative py-1 text-slate-400 hover:text-white transition-colors duration-300 text-xs font-semibold flex items-center gap-1.5 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-blue-500 after:transition-all after:duration-300"
-          >
-            <Home size={13} />
-            Home
+          <Link to="/" aria-label="Noderift home" className="flex shrink-0 items-center gap-2 text-white transition-colors hover:text-slate-200">
+            <img src="/noderift-icon.jpg" alt="" className="h-9 w-9 rounded-lg object-cover" />
+            <span className="hidden text-sm font-bold tracking-wide sm:inline">Noderift</span>
           </Link>
 
-          {!isDashboard && (
-            <button
-              onClick={() => navigate("/dashboard")}
-              className="relative py-1 text-slate-400 hover:text-white transition-colors duration-300 text-xs font-semibold flex items-center gap-1.5 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-blue-500 after:transition-all after:duration-300 cursor-pointer"
-            >
-              <LayoutDashboard size={13} />
-              Dashboard
-            </button>
+          {title && (
+            <>
+              <div aria-hidden="true" className="hidden h-6 w-px bg-slate-700 sm:block" />
+              <div className="hidden min-w-0 flex-col sm:flex">
+                <span className="truncate text-xs font-semibold text-slate-100">{title}</span>
+                {subtitle && <span className="truncate text-[11px] text-slate-400">{subtitle}</span>}
+              </div>
+            </>
           )}
-
-          {!isCredentials && (
-            <button
-              onClick={() => navigate("/credentials", { state: { from: location.pathname } })}
-              className="relative py-1 text-slate-400 hover:text-white transition-colors duration-300 text-xs font-semibold flex items-center gap-1.5 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-blue-500 after:transition-all after:duration-300 cursor-pointer"
-            >
-              <KeyRound size={13} />
-              Credentials
-            </button>
-          )}
-
-          <div className="h-4 w-[1px] bg-slate-800" />
-
-          <button
-            onClick={logout}
-            className="relative py-1 text-slate-400 hover:text-red-400 transition-colors duration-300 text-xs font-semibold flex items-center gap-1.5 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-red-500 after:transition-all after:duration-300 cursor-pointer"
-          >
-            <LogOut size={13} />
-            Sign Out
-          </button>
         </div>
-      )}
 
-      {/* Right - Mobile Trigger */}
-      {!isCredentials && (
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="app-mobile-navigation"
-          className={`fixed right-4 top-4 z-50 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/30 text-slate-400 backdrop-blur-sm transition-all duration-200 hover:border-slate-700 hover:text-white md:hidden cursor-pointer sm:right-8 sm:top-7 ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"}`}
-        >
-          {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
-      )}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {children && <div className="app-navbar-extra flex items-center">{children}</div>}
 
-      {/* Mobile Menu Drawer */}
-      {!isCredentials && mobileMenuOpen && (
-        <div id="app-mobile-navigation" className="fixed left-4 right-4 top-16 z-40 flex flex-col gap-3 rounded-lg border border-slate-800 bg-slate-950/95 p-5 shadow-lg backdrop-blur-md md:hidden sm:left-8 sm:right-8 sm:top-20">
-          <Link
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 py-1"
-          >
-            <Home size={14} className="text-blue-400" />
-            Home
-          </Link>
-          <div className="h-[1px] bg-slate-800 w-full" />
-          <div className="flex flex-col gap-2">
-            {!isDashboard && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate("/dashboard");
-                }}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 cursor-pointer"
+          <nav aria-label="Main navigation" className="relative flex h-[52px] items-center gap-1 md:h-16">
+            {activeIndex >= 0 && (
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute left-0 top-0 z-0 h-[52px] w-[52px] rounded-[10px] border border-blue-400/40 bg-blue-500/[0.14] transition-transform duration-200 ease-out md:h-16 md:w-16 ${
+                  activeIndex === 1 ? "translate-x-14 md:translate-x-[68px]" : "translate-x-0"
+                }`}
               >
-                <LayoutDashboard size={14} className="text-blue-400" />
-                Dashboard
-              </button>
+                <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-blue-300 shadow-[0_0_8px_rgba(96,165,250,0.9)]" />
+              </span>
             )}
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                logout();
-              }}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-950/30 cursor-pointer"
-            >
-              <LogOut size={14} />
-              Sign Out
-            </button>
-          </div>
+            {navItems.map((item, index) => {
+              const Icon = item.icon;
+              const isActive = index === activeIndex;
+
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  state={item.to === "/credentials" ? { from: location.pathname } : undefined}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`navbar-tile-enter group relative z-10 flex h-[52px] w-[52px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-[10px] border border-transparent text-center transition-[transform,color,background-color] duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.96] md:h-16 md:w-16 ${
+                    isActive
+                      ? "text-blue-300 hover:bg-blue-500/10"
+                      : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  }`}
+                  style={{ animationDelay: `${index * 40}ms` }}
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className={`h-5 w-5 transition-transform duration-150 group-hover:scale-[1.08] ${isActive ? "text-blue-300" : ""}`}
+                  />
+                  <span className="hidden max-w-full truncate text-xs leading-4 md:block">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <a
+            href="https://github.com/Iconic-Aman/Noderift"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub (opens in a new tab)"
+            title="GitHub"
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-300 transition-colors hover:bg-slate-800 hover:text-white active:scale-[0.96] focus-visible:outline-offset-2 cursor-pointer"
+          >
+            <Github aria-hidden="true" className="h-5 w-5" />
+            <ExternalLink aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5 text-slate-400" />
+          </a>
+
+          <div aria-hidden="true" className="mx-1 h-6 w-px shrink-0 bg-slate-700/70" />
+          <UserMenu />
         </div>
-      )}
-    </>
+      </div>
+    </header>
   );
 }

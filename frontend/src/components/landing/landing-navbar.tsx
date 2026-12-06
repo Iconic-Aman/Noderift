@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Github, Menu, X, LayoutDashboard, KeyRound, LogOut } from "lucide-react";
+import { Github, Menu, X, LayoutDashboard, KeyRound, LogOut, Play } from "lucide-react";
 import { useUser } from "@/hooks/useUser";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
+import { LandingDemoModal } from "@/components/landing/landing-demo-modal";
 
 export function LandingNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
   const [hasToken, setHasToken] = useState(false);
   const { logout } = useUser();
   const isVisible = useScrollDirection();
@@ -40,6 +42,13 @@ export function LandingNavbar() {
           <Github size={13} />
           GitHub
         </a>
+        <button
+          onClick={() => setDemoOpen(true)}
+          className="flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/10 px-4 py-2 text-xs font-semibold text-blue-200 transition-colors hover:border-blue-400/60 hover:bg-blue-500/20 hover:text-white cursor-pointer"
+        >
+          <Play size={13} />
+          Watch demo
+        </button>
 
         {hasToken ? (
           <>
@@ -99,6 +108,16 @@ export function LandingNavbar() {
             <Github size={14} />
             GitHub
           </a>
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setDemoOpen(true);
+            }}
+            className="flex w-full items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-blue-200 transition-colors hover:bg-blue-500/10 hover:text-white cursor-pointer"
+          >
+            <Play size={14} />
+            Watch demo
+          </button>
           <div className="h-[1px] bg-slate-800 w-full" />
           {hasToken ? (
             <div className="flex flex-col gap-2">
@@ -146,6 +165,7 @@ export function LandingNavbar() {
           )}
         </div>
       )}
+      <LandingDemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
     </>
   );
 }

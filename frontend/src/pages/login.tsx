@@ -33,7 +33,7 @@ export function Login() {
             <Zap className="h-6 w-6 text-white" />
           </div>
           <h2 className="text-xl font-bold text-white">Welcome to Noderift</h2>
-          <p className="text-sm text-slate-400 text-center">Sign in to access your workflows</p>
+          <p className="text-center text-sm text-slate-400">Sign in to access your workflows</p>
         </div>
 
         <button
@@ -41,7 +41,7 @@ export function Login() {
           onClick={handleGoogleLogin}
           className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-700 bg-slate-800 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-700 cursor-pointer"
         >
-          <svg className="h-5 w-5" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24">
             <path
               d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
               fill="#4285F4"

@@ -103,7 +103,7 @@ export function LandingCanvas() {
             <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
             <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
             <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
-            <span className="text-xs text-slate-500 font-medium ml-4">noderift-canvas-preview</span>
+            <span className="ml-4 text-xs font-medium text-slate-400">Sample workflow · live run preview</span>
           </div>
 
           {/* Canvas Wrapper */}
@@ -117,6 +117,7 @@ export function LandingCanvas() {
               zoomOnScroll={false}
               panOnDrag={false}
               preventScrolling={true}
+              aria-label="Animated sample workflow preview"
               className="bg-slate-950/80"
             >
               <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#334155" />

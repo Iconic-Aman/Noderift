@@ -33,57 +33,50 @@ export const WorkflowNode = memo(({ id, data, selected }: NodeProps<Node<NodeDat
     <div
       className={`
         group relative flex flex-col items-center
-        rounded-xl border backdrop-blur-xl
-        transition-all duration-200
+        rounded-lg border bg-slate-900
+        transition-colors duration-150
         ${
           data.status === "running"
-            ? "border-blue-500/80 shadow-lg shadow-blue-500/30 scale-105 animate-[pulse_1.5s_infinite]"
+            ? "border-blue-400 shadow-md shadow-blue-950/30"
             : data.status === "success"
-            ? "border-emerald-500/80 shadow-lg shadow-emerald-500/20"
+            ? "border-emerald-500/80"
             : data.status === "failed"
-            ? "border-rose-500/80 shadow-lg shadow-rose-500/20"
+            ? "border-rose-500/80"
             : selected
-            ? "border-blue-500/50 shadow-lg shadow-blue-500/20"
-            : "border-slate-600/30 hover:border-slate-500/50"
+            ? "border-blue-500"
+            : "border-slate-700 hover:border-slate-500"
         }
-        bg-slate-800/40
       `}
       style={{
         boxShadow: data.status === "running"
-          ? "0 0 25px rgba(59, 130, 246, 0.4)"
-          : data.status === "success"
-          ? "0 0 25px rgba(16, 185, 129, 0.3)"
-          : data.status === "failed"
-          ? "0 0 25px rgba(244, 63, 94, 0.3)"
-          : selected
-          ? `0 0 20px ${displayColor}30, 0 0 40px ${displayColor}10`
-          : "0 4px 20px rgba(0, 0, 0, 0.3)",
-        transition: "all 0.4s ease-out",
+          ? "var(--nr-shadow-md)"
+          : "var(--nr-shadow-sm)",
       }}
     >
       {/* Status Badge */}
       {data.status === "running" && (
-        <div className="absolute -top-2.5 -left-2.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg border border-blue-400">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        <div role="status" aria-label="Node running" className="absolute -top-2 -left-2 z-10 flex h-5 w-5 items-center justify-center rounded-full border border-blue-400 bg-blue-600 text-white">
+          <Loader2 aria-hidden="true" className="h-3 w-3 animate-spin" />
         </div>
       )}
       {data.status === "success" && (
-        <div className="absolute -top-2.5 -left-2.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg border border-emerald-400">
-          <Check className="h-3.5 w-3.5" />
+        <div role="status" aria-label="Node completed" className="absolute -top-2 -left-2 z-10 flex h-5 w-5 items-center justify-center rounded-full border border-emerald-400 bg-emerald-600 text-white">
+          <Check aria-hidden="true" className="h-3 w-3" />
         </div>
       )}
       {data.status === "failed" && (
-        <div className="absolute -top-2.5 -left-2.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg border border-rose-400">
-          <AlertCircle className="h-3.5 w-3.5" />
+        <div role="status" aria-label="Node failed" className="absolute -top-2 -left-2 z-10 flex h-5 w-5 items-center justify-center rounded-full border border-rose-400 bg-rose-600 text-white">
+          <AlertCircle aria-hidden="true" className="h-3 w-3" />
         </div>
       )}
 
       {selected && (
         <button
           onClick={onDelete}
-          className="absolute -top-3 -right-3 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 border border-slate-600 text-slate-400 hover:bg-red-500 hover:text-white hover:border-red-500 transition-all shadow-lg opacity-0 group-hover:opacity-100"
+          aria-label={`Delete ${data.label} node`}
+          className="absolute -top-2 -right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-slate-600 bg-slate-800 text-slate-300 transition-colors hover:border-rose-500 hover:bg-rose-600 hover:text-white focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
         >
-          <X className="h-3 w-3" />
+          <X aria-hidden="true" className="h-3 w-3" />
         </button>
       )}
       <Handle
@@ -91,18 +84,16 @@ export const WorkflowNode = memo(({ id, data, selected }: NodeProps<Node<NodeDat
         position={Position.Left}
         className="!h-3 !w-3 !rounded-full !border-2 !border-slate-600 !bg-slate-800 transition-colors group-hover:!border-slate-500"
       />
-      <div className="flex flex-col items-center gap-2 px-6 py-4">
+      <div className="flex flex-col items-center gap-2 px-5 py-4">
         <div
-          className="flex h-12 w-12 items-center justify-center rounded-xl group-hover:scale-105"
+          className="flex h-10 w-10 items-center justify-center rounded-md"
           style={{
             backgroundColor: `${displayColor}15`,
-            boxShadow: `0 0 20px ${displayColor}20`,
-            transition: "all 0.4s ease-out",
           }}
         >
           <NodeIcon icon={displayIcon} color={displayColor} className="h-6 w-6" />
         </div>
-        <span className="max-w-[100px] truncate text-center text-xs font-medium text-slate-300">
+        <span className="max-w-[120px] truncate text-center text-xs font-medium text-slate-200">
           {data.label}
         </span>
       </div>

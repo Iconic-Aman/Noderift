@@ -6,3 +6,4 @@ STRICT: don't create any document file without permission
 STRICT: don't explain something in a detailed way without permission
 STRICT: always follow @instructions.md inside chat window
 STRICT: never write any code without explaining the reason 
+STRICT: while defining/modifing a function, write minimum lines of code 

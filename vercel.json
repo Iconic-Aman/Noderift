@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
@@ -8,10 +9,6 @@
     "frontend": {
       "root": "frontend",
       "framework": "vite"
-    },
-    "remotion": {
-      "root": "remotion",
-      "framework": "nextjs"
     }
   },
   "rewrites": [
